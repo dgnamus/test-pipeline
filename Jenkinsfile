@@ -31,7 +31,7 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    BRANCH_NAME == 'prod' 
+                    BRANCH_NAME == 'main' 
                 }
             }
             steps {
