@@ -1,8 +1,23 @@
+CODE_CHANGES = true
+
 pipeline {
     agent any
 
+    tools {
+        maven 'maven-3.10'
+    }
+
+    parameters {
+        choice(name: 'MOOD', choices: ['Happy', 'Srednio', 'Sad'], description: 'Pick something')
+    }
+
     stages {
         stage('Build') {
+            when {
+                expression {
+                    CODE_CHANGES == true
+                }
+            }
             steps {
                 echo 'Building..'
             }
@@ -10,12 +25,28 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing..'
+                sh 'mvn --version'
             }
         }
         stage('Deploy') {
+            when {
+                expression {
+                    BRANCH_NAME == 'prod' 
+                }
+            }
             steps {
                 echo 'Deploying....'
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'This will always show after...'
+            echo MOOD
+        }
+        failure {
+            echo 'But this will probably never show'
         }
     }
 }
