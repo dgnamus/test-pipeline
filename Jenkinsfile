@@ -49,7 +49,7 @@ pipeline {
             }
             when {
                 expression {
-                    TOGGLE == true
+                    TOGGLE == 'true'
                 }
             }
             steps {
