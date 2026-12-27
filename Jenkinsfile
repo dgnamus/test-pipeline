@@ -40,9 +40,16 @@ pipeline {
             }
         }
         stage('Deploy') {
+            input {
+                message "wanna deploy?"
+                ok "Done"
+                parameters {
+                    booleanParam(name: 'TOGGLE', defaultValue: true, description: 'Yes/No')                    
+                }
+            }
             when {
                 expression {
-                    GIT_BRANCH == 'main' 
+                    TOGGLE == true
                 }
             }
             steps {
