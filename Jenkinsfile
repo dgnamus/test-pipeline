@@ -1,3 +1,4 @@
+def gv
 CODE_CHANGES = false
 
 pipeline {
@@ -12,6 +13,13 @@ pipeline {
     }
 
     stages {
+        stage('init') {
+            steps {
+                script {
+                    gv = load "script.groovy"
+                }
+            }
+        }
         stage('Build') {
             when {
                 expression {
