@@ -27,7 +27,10 @@ pipeline {
                 }
             }
             steps {
-                echo 'Building..'
+                script {
+                    gv.function()
+                }
+                echo 'Building..'                
             }
         }
         stage('Test') {
