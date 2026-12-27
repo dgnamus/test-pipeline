@@ -31,7 +31,7 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    BRANCH_NAME == 'main' 
+                    GIT_BRANCH == 'main' 
                 }
             }
             steps {
